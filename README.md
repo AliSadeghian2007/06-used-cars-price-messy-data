@@ -3,20 +3,28 @@
 Predicting used car prices with Multiple Linear Regression, with a focus on
 cleaning a real-world messy dataset (text units, missing values, outliers).
 
+**Status:** in progress (steps 1-3 done)
+
 ## Dataset
 [Used Cars Price Prediction](https://www.kaggle.com/datasets/avikasliwal/used-cars-price-prediction)
 on Kaggle (`train-data.csv`). The file is not included in this repo; download
-it and place it in the `data/` folder.
+it and place it in the `data/` folder. I use only `train-data.csv`, because the
+test file has no `Price` column.
 
 ## Steps
 1. Load and inspect the data
-2. Convert text columns (`Mileage`, `Engine`, `Power`) to numeric
-3. Handle missing values
-4. Detect and handle outliers
-5. Encode categorical features and split into train/test sets
-6. Train a Linear Regression model
-7. Compare results with and without feature scaling
-8. Plot predicted vs actual prices
+2. Convert text columns (`Mileage`, `Engine`, `Power`) to numbers
+3. Drop `New_Price` and mark invalid values as missing
+4. Split the data into train and test sets
+5. Explore the train data and fill missing values
+6. Detect and handle outliers
+7. One-hot encode categorical features and scale numeric features
+8. Train a Linear Regression model
+9. Compare results with and without feature scaling
+10. Plot predicted vs actual prices
+
+The split (step 4) happens before filling missing values, encoding and scaling,
+so these steps learn only from the training data (no data leakage).
 
 ## Results
 | Metric | Value |
@@ -25,9 +33,14 @@ it and place it in the `data/` folder.
 | MAE (test) | TODO |
 
 ## Key Decisions
-- Missing values: TODO (what I did and why)
-- Outliers: TODO (what I did and why)
-- Feature scaling: TODO (did it change the results? why?)
+- **`New_Price`:** dropped, because it is about 86% missing (only 824 of 6019 values).
+- **Text columns:** converted with `pd.to_numeric(..., errors="coerce")`.
+  Values like `null bhp` in `Power` became `NaN`.
+- **Invalid values:** `Seats == 0` and `Mileage == 0` are not realistic, so I replaced them with `NaN`.
+- **Missing values:** TODO (method and why)
+- **`Mileage` units:** TODO (`kmpl` and `km/kg` are mixed, how I handled it)
+- **Outliers:** TODO (what I did and why)
+- **Feature scaling:** TODO (did it change the results? why?)
 
 ## How to Run
 ```bash
