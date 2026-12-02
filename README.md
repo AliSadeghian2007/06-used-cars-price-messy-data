@@ -3,7 +3,7 @@
 Predicting used car prices with Multiple Linear Regression, with a focus on
 cleaning a real-world messy dataset (text units, missing values, outliers).
 
-**Status:** in progress (steps 1-3 done)
+**Status:** in progress (steps 1-5 done)
 
 ## Dataset
 [Used Cars Price Prediction](https://www.kaggle.com/datasets/avikasliwal/used-cars-price-prediction)
@@ -37,7 +37,7 @@ so these steps learn only from the training data (no data leakage).
 - **Text columns:** converted with `pd.to_numeric(..., errors="coerce")`.
   Values like `null bhp` in `Power` became `NaN`.
 - **Invalid values:** `Seats == 0` and `Mileage == 0` are not realistic, so I replaced them with `NaN`.
-- **Missing values:** TODO (method and why)
+- **Missing values:** filled after the split, using only training data. I used the median for `Power`, `Engine` and `Seats` (right-skewed) and the mean for `Mileage` (almost symmetric).
 - **`Mileage` units:** TODO (`kmpl` and `km/kg` are mixed, how I handled it)
 - **Outliers:** TODO (what I did and why)
 - **Feature scaling:** TODO (did it change the results? why?)
