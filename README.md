@@ -3,7 +3,7 @@
 Predicting used car prices with Multiple Linear Regression, with a focus on
 cleaning a real-world messy dataset (text units, missing values, outliers).
 
-**Status:** in progress (steps 1-6 done)
+**Status:** in progress (steps 1-7 done)
 
 ## Dataset
 [Used Cars Price Prediction](https://www.kaggle.com/datasets/avikasliwal/used-cars-price-prediction)
@@ -18,7 +18,7 @@ test file has no `Price` column.
 4. Split the data into train and test sets
 5. Explore the train data and fill missing values
 6. Detect and handle outliers
-7. One-hot encode categorical features and scale numeric features
+7. Extract the brand from the car name, one-hot encode categorical features and scale numeric features
 8. Train a Linear Regression model
 9. Compare results with and without feature scaling
 10. Plot predicted vs actual prices
@@ -40,6 +40,7 @@ so these steps learn only from the training data (no data leakage).
 - **Missing values:** filled after the split, using only training data. I used the median for `Power`, `Engine` and `Seats` (right-skewed) and the mean for `Mileage` (almost symmetric).
 - **`Mileage` units:** TODO (`kmpl` and `km/kg` are mixed, how I handled it)
 - **Outliers:** removed train rows with `Kilometers_Driven` above 320,000 km (they look like data errors). Capped `Power` and `Engine` at `Q3 + 1.5 × IQR`, using limits from the training data (`Engine` was capped for practice). Kept `Year` and `Price` unchanged. No rows are removed from the test set; I only cap values with the training limits.
+- **Car name:** I keep only the brand (first word of `Name`), because the full name is almost unique for each car. I fixed `Land` to `Land Rover` and `ISUZU` to `Isuzu`. The brand is one-hot encoded with `drop='first'` and `handle_unknown="ignore"`.
 - **Feature scaling:** TODO (did it change the results? why?)
 
 ## How to Run
