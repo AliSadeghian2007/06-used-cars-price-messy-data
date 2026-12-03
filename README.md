@@ -3,7 +3,7 @@
 Predicting used car prices with Multiple Linear Regression, with a focus on
 cleaning a real-world messy dataset (text units, missing values, outliers).
 
-**Status:** in progress (steps 1-10 done)
+**Status:** completed
 
 ## Dataset
 [Used Cars Price Prediction](https://www.kaggle.com/datasets/avikasliwal/used-cars-price-prediction)
@@ -48,6 +48,16 @@ Models for non-linear relations (like Polynomial Regression or tree models) are 
 - **Outliers:** removed train rows with `Kilometers_Driven` above 320,000 km (they look like data errors). Capped `Power` and `Engine` at `Q3 + 1.5 × IQR`, using limits from the training data (`Engine` was capped for practice). Kept `Year` and `Price` unchanged. No rows are removed from the test set; I only cap values with the training limits.
 - **Car name:** I keep only the brand (first word of `Name`), because the full name is almost unique for each car. I fixed `Land` to `Land Rover` and `ISUZU` to `Isuzu`. The brand is one-hot encoded with `drop='first'` and `handle_unknown="ignore"`.
 - **Feature scaling:** I trained the model with and without scaling. The results are the same (R² = 0.75, MAE = 3.14 Lakh), because Linear Regression only changes the coefficients when a feature is scaled, not the predictions.
+
+## Project Structure
+```
+06-used-cars-price-messy-data/
+├── data/            # put train-data.csv here (not included in the repo)
+├── images/          # saved plots
+├── notebook.ipynb
+├── README.md
+└── requirements.txt
+```
 
 ## How to Run
 ```bash
