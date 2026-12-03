@@ -3,7 +3,7 @@
 Predicting used car prices with Multiple Linear Regression, with a focus on
 cleaning a real-world messy dataset (text units, missing values, outliers).
 
-**Status:** in progress (steps 1-9 done)
+**Status:** in progress (steps 1-10 done)
 
 ## Dataset
 [Used Cars Price Prediction](https://www.kaggle.com/datasets/avikasliwal/used-cars-price-prediction)
@@ -31,6 +31,12 @@ so these steps learn only from the training data (no data leakage).
 |--------|-------|
 | R² (test) | 0.75 |
 | MAE (test) | 3.14 Lakh |
+
+![Predicted vs Actual](images/predicted_vs_actual.png)
+
+The model works well for cheap and medium-price cars, but it predicts lower prices than the real ones for expensive cars, and it sometimes predicts negative prices.
+A straight line cannot follow the curved relation in the data.
+Models for non-linear relations (like Polynomial Regression or tree models) are a good next step.
 
 ## Key Decisions
 - **`New_Price`:** dropped, because it is about 86% missing (only 824 of 6019 values).
