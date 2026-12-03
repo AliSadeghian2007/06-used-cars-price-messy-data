@@ -3,7 +3,7 @@
 Predicting used car prices with Multiple Linear Regression, with a focus on
 cleaning a real-world messy dataset (text units, missing values, outliers).
 
-**Status:** in progress (steps 1-7 done)
+**Status:** in progress (steps 1-9 done)
 
 ## Dataset
 [Used Cars Price Prediction](https://www.kaggle.com/datasets/avikasliwal/used-cars-price-prediction)
@@ -29,8 +29,8 @@ so these steps learn only from the training data (no data leakage).
 ## Results
 | Metric | Value |
 |--------|-------|
-| R² (test) | TODO |
-| MAE (test) | TODO |
+| R² (test) | 0.75 |
+| MAE (test) | 3.14 Lakh |
 
 ## Key Decisions
 - **`New_Price`:** dropped, because it is about 86% missing (only 824 of 6019 values).
@@ -38,10 +38,10 @@ so these steps learn only from the training data (no data leakage).
   Values like `null bhp` in `Power` became `NaN`.
 - **Invalid values:** `Seats == 0` and `Mileage == 0` are not realistic, so I replaced them with `NaN`.
 - **Missing values:** filled after the split, using only training data. I used the median for `Power`, `Engine` and `Seats` (right-skewed) and the mean for `Mileage` (almost symmetric).
-- **`Mileage` units:** TODO (`kmpl` and `km/kg` are mixed, how I handled it)
+- **`Mileage` units:** `Mileage` mixes `kmpl` (petrol and diesel) and `km/kg` (CNG and LPG). I kept only the number and did not convert the units. `Fuel_Type` is one-hot encoded, so the model can partly adjust for the difference. This is a limitation of the project.
 - **Outliers:** removed train rows with `Kilometers_Driven` above 320,000 km (they look like data errors). Capped `Power` and `Engine` at `Q3 + 1.5 × IQR`, using limits from the training data (`Engine` was capped for practice). Kept `Year` and `Price` unchanged. No rows are removed from the test set; I only cap values with the training limits.
 - **Car name:** I keep only the brand (first word of `Name`), because the full name is almost unique for each car. I fixed `Land` to `Land Rover` and `ISUZU` to `Isuzu`. The brand is one-hot encoded with `drop='first'` and `handle_unknown="ignore"`.
-- **Feature scaling:** TODO (did it change the results? why?)
+- **Feature scaling:** I trained the model with and without scaling. The results are the same (R² = 0.75, MAE = 3.14 Lakh), because Linear Regression only changes the coefficients when a feature is scaled, not the predictions.
 
 ## How to Run
 ```bash
